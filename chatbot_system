@@ -1,0 +1,45 @@
+# SIMPLE RULE BASED CHATBOT
+# Developed by: Self
+# Concept used If-Else + Keyword Matching
+
+def clean_input(text):
+    text = text.lower()
+    symbols = "!@#$%^&*()_+=-[]{};:'\",.<>/?\\|"
+    for s in symbols:
+        text = text.replace(s, "")
+    return text
+
+def chatbot_response(user_text):
+    user_text = clean_input(user_text)
+
+    if "hello" in user_text or "hi" in user_text:
+        return "Hello! How can I help you today?"
+
+    elif "how are you" in user_text:
+        return "I am doing great! Thanks for asking."
+
+    elif "your name" in user_text:
+        return "I am a simple rule based chatbot."
+
+    elif "help" in user_text:
+        return "Sure! You can ask me about my purpose or say hello."
+
+    elif "purpose" in user_text or "why you exist" in user_text:
+        return "I was created to demonstrate rule-based chatbot logic."
+
+    elif "bye" in user_text or "exit" in user_text:
+        return "Goodbye! Have a nice day."
+
+    else:
+        return "Sorry, I didn't understand that. Please try something else."
+
+print("Rule Based Chatbot")
+print("Type 'bye' to end the chat")
+
+while True:
+    user_input = input("You: ")
+    reply = chatbot_response(user_input)
+    print("Bot:", reply)
+
+    if "bye" in clean_input(user_input):
+        break
